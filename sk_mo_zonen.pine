@@ -1,8 +1,8 @@
 //@version=6
-// SK-System · Mo-Zonen (sk_mo 1.6.3) · Stand 23.12.2026 17:09 · Kurs 46'699
+// SK-System · Mo-Zonen (sk_mo 1.6.3) · Stand 23.12.2026 18:09 · Kurs 46'842
 // Feste Werte vom SK-Server - bei Aenderungen neu von der Webseite kopieren. Keine Anlageberatung.
 // Details zu jeder Zone: Maus auf die Beschriftung rechts neben dem Kasten.
-indicator("SK Mo-Zonen 23.12.2026 17:09", overlay = true, max_boxes_count = 100, max_lines_count = 100, max_labels_count = 100)
+indicator("SK Mo-Zonen 23.12.2026 18:09", overlay = true, max_boxes_count = 100, max_lines_count = 100, max_labels_count = 100)
 showLong  = input.bool(true, "Long-Zonen", group = "Anzeige")
 showShort = input.bool(true, "Short-Zonen (nur Beobachtung)", group = "Anzeige")
 showZiel  = input.bool(true, "Offene Ziele 161,8-200 %", group = "Anzeige")
@@ -31,7 +31,7 @@ dashFib  = input.bool(true, "Fibo- und D1-Zeilen", group = "Dashboard")
 dashDeck = input.bool(true, "Hintergrund deckend", group = "Dashboard")
 dashBg = dashDeck ? color.rgb(19, 23, 34) : color.new(color.black, 45)
 ts = dashGr == "winzig" ? size.tiny : dashGr == "klein" ? size.small : size.normal
-STAND = 1798045200000  // Datenstand (ms); Brueche danach werden live erkannt
+STAND = 1798048800000  // Datenstand (ms); Brueche danach werden live erkannt
 
 f_zone(float lo, float hi, color c, int tr) =>
     box.new(bar_index - links, hi, bar_index + rechts, lo, border_color = color.new(c, 40), bgcolor = color.new(c, tr))
@@ -100,9 +100,9 @@ if barstate.islastconfirmedhistory
         lb0 := f_tag(46383.64, color.teal, "LONG 45'739-47'028 · H4/15m · SL 45'053", "H4/15m BC-Level: Z 42'507 A 46'493 B 43'818 C 49'588 · Zone 45'739-46'703 · SL 45'053\nH4/15m BC-Level: Z 42'507 A 47'478 B 44'468 C 49'588 · Zone 46'173-47'028 · SL 45'564\n15m Gesamtkorrektur: Z 44'468 A 45'917 B 44'640 C 49'588 · Zone 46'173-47'028 · SL 45'564")
         if showSL
             f_sl(45052.62, color.teal)
-    if showShort and (zD1 or zH4 or z15) and 10.4 <= maxH
-        bx1 := f_zone(51820.24, 56687.63, color.red, 82)
-        lb1 := f_tag(54253.93, color.red, "SHORT 51'820-56'688 · D1/H4/15m · SL 59'516", "15m Gesamtkorrektur: Z 62'808 A 57'300 B 62'249 C 40'833 · Zone 51'820-55'490 · SL 58'105\nD1/H4 Gesamtkorrektur: Z 64'603 A 57'300 B 62'249 C 40'833 · Zone 52'718-56'688 · SL 59'516")
+    if showShort and (zD1 or zH4 or z15) and 11.0 <= maxH
+        bx1 := f_zone(51540.89, 56687.63, color.red, 82)
+        lb1 := f_tag(54114.26, color.red, "SHORT 51'541-56'688 · D1/H4/15m · SL 59'516", "15m Gesamtkorrektur: Z 62'249 A 57'873 B 61'500 C 40'833 · Zone 51'541-55'117 · SL 57'666\nD1/H4 Gesamtkorrektur: Z 64'603 A 57'300 B 62'249 C 40'833 · Zone 52'718-56'688 · SL 59'516")
         if showSL
             f_sl(59516.29, color.red)
 if barstate.islast
@@ -115,7 +115,7 @@ if barstate.islast
         box.set_bgcolor(bx1, color.new(color.gray, 88))
         box.set_border_color(bx1, color.new(color.gray, 60))
         label.set_textcolor(lb1, color.gray)
-        label.set_text(lb1, "SHORT 51'820-56'688 · D1/H4/15m · SL 59'516 · gebrochen")
+        label.set_text(lb1, "SHORT 51'541-56'688 · D1/H4/15m · SL 59'516 · gebrochen")
 if barstate.islastconfirmedhistory
     if (showZiel or false) and (zH4 or z15)
         f_zone(50267.67, 51790.44, color.orange, 88)
@@ -123,6 +123,9 @@ if barstate.islastconfirmedhistory
     if (showZiel or showDV) and (zH4 or z15)
         f_zone(52511.08, 54410.00, color.lime, 72)
         f_tag(53460.54, color.lime, "Ziel LONG 52'511-54'410 = DV SHORT", "161,8-200 % · H4/15m\nDoppelter Vorteil SHORT: in 52'718-54'410")
+    if showDV
+        f_zone(51540.89, 51790.44, color.fuchsia, 72)
+        f_tag(51665.67, color.fuchsia, "DV SHORT 51'541-51'790", "Ziel von H4 Z 42'507 A 46'493 B 43'818 Ziel 50'268-51'790\nin 15m Gesamt Z 62'249 A 57'873 B 61'500")
     if showFibo
         f_fib(45966.56, "Fib L 50 % 45'967", "Fibo LONG 40'833 -> 51'100")
         f_fib(44755.01, "Fib L 61,8 % 44'755", "Fibo LONG 40'833 -> 51'100")
@@ -135,18 +138,6 @@ if barstate.islastconfirmedhistory
         f_fib(59516.29, "Fib S 78,6 % 59'516", "Fibo SHORT 64'603 -> 40'833")
 if barstate.islastconfirmedhistory and showStr
     if anzStr > 0
-        f_seg(1797444900000, 42507.00, 1797531300000, 46493.32, color.rgb(0, 200, 120))
-        f_seg(1797531300000, 46493.32, 1797600600000, 43817.80, color.rgb(0, 200, 120))
-        f_seg(1797600600000, 43817.80, 1797977700000, 49588.00, color.rgb(0, 200, 120))
-        f_pkt(1797444900000, 42507.00, "(0)", false, color.rgb(0, 200, 120))
-        f_pkt(1797531300000, 46493.32, "(A)", true, color.rgb(0, 200, 120))
-        f_pkt(1797600600000, 43817.80, "(B)", false, color.rgb(0, 200, 120))
-        f_pkt(1797977700000, 49588.00, "(C)", true, color.rgb(0, 200, 120))
-        if showStrZ
-            f_zl(1797977700000, 50267.67, "1,618 (50'268) · H4/15m", color.rgb(0, 200, 120))
-            f_zl(1797977700000, 51029.05, "1,809 (51'029) · H4/15m", color.rgb(0, 200, 120))
-            f_zl(1797977700000, 51790.44, "2 (51'790) · H4/15m", color.rgb(0, 200, 120))
-    if anzStr > 1
         f_seg(1797444900000, 42507.00, 1797668100000, 47478.00, color.rgb(0, 200, 120))
         f_seg(1797668100000, 47478.00, 1797884100000, 44468.00, color.rgb(0, 200, 120))
         f_seg(1797884100000, 44468.00, 1797977700000, 49588.00, color.rgb(0, 200, 120))
@@ -158,7 +149,7 @@ if barstate.islastconfirmedhistory and showStr
             f_zl(1797977700000, 52511.08, "1,618 (52'511) · H4/15m", color.rgb(0, 200, 120))
             f_zl(1797977700000, 53460.54, "1,809 (53'461) · H4/15m", color.rgb(0, 200, 120))
             f_zl(1797977700000, 54410.00, "2 (54'410) · H4/15m", color.rgb(0, 200, 120))
-    if anzStr > 2
+    if anzStr > 1
         f_seg(1797884100000, 44468.00, 1797912000000, 45917.13, color.rgb(0, 200, 120))
         f_seg(1797912000000, 45917.13, 1797921000000, 44640.09, color.rgb(0, 200, 120))
         f_seg(1797921000000, 44640.09, 1797977700000, 49588.00, color.rgb(0, 200, 120))
@@ -166,13 +157,25 @@ if barstate.islastconfirmedhistory and showStr
         f_pkt(1797912000000, 45917.13, "(A)", true, color.rgb(0, 200, 120))
         f_pkt(1797921000000, 44640.09, "(B)", false, color.rgb(0, 200, 120))
         f_pkt(1797977700000, 49588.00, "(C)", true, color.rgb(0, 200, 120))
+    if anzStr > 2
+        f_seg(1797444900000, 42507.00, 1797531300000, 46493.32, color.rgb(0, 200, 120))
+        f_seg(1797531300000, 46493.32, 1797600600000, 43817.80, color.rgb(0, 200, 120))
+        f_seg(1797600600000, 43817.80, 1797977700000, 49588.00, color.rgb(0, 200, 120))
+        f_pkt(1797444900000, 42507.00, "(0)", false, color.rgb(0, 200, 120))
+        f_pkt(1797531300000, 46493.32, "(A)", true, color.rgb(0, 200, 120))
+        f_pkt(1797600600000, 43817.80, "(B)", false, color.rgb(0, 200, 120))
+        f_pkt(1797977700000, 49588.00, "(C)", true, color.rgb(0, 200, 120))
+        if showStrZ
+            f_zl(1797977700000, 50267.67, "1,618 (50'268) · H4/15m", color.rgb(0, 200, 120))
+            f_zl(1797977700000, 51029.05, "1,809 (51'029) · H4/15m", color.rgb(0, 200, 120))
+            f_zl(1797977700000, 51790.44, "2 (51'790) · H4/15m", color.rgb(0, 200, 120))
     if anzStr > 3
-        f_seg(1795438800000, 62807.61, 1795604400000, 57300.38, color.rgb(255, 60, 70))
-        f_seg(1795604400000, 57300.38, 1795755600000, 62248.91, color.rgb(255, 60, 70))
-        f_seg(1795755600000, 62248.91, 1796464800000, 40832.87, color.rgb(255, 60, 70))
-        f_pkt(1795438800000, 62807.61, "(0)", true, color.rgb(255, 60, 70))
-        f_pkt(1795604400000, 57300.38, "(A)", false, color.rgb(255, 60, 70))
-        f_pkt(1795755600000, 62248.91, "(B)", true, color.rgb(255, 60, 70))
+        f_seg(1795755600000, 62248.91, 1796058000000, 57873.00, color.rgb(255, 60, 70))
+        f_seg(1796058000000, 57873.00, 1796112000000, 61500.00, color.rgb(255, 60, 70))
+        f_seg(1796112000000, 61500.00, 1796464800000, 40832.87, color.rgb(255, 60, 70))
+        f_pkt(1795755600000, 62248.91, "(0)", true, color.rgb(255, 60, 70))
+        f_pkt(1796058000000, 57873.00, "(A)", false, color.rgb(255, 60, 70))
+        f_pkt(1796112000000, 61500.00, "(B)", true, color.rgb(255, 60, 70))
         f_pkt(1796464800000, 40832.87, "(C)", false, color.rgb(255, 60, 70))
     if anzStr > 4
         f_seg(1795442400000, 64603.12, 1795617900000, 57300.38, color.rgb(255, 60, 70))
@@ -215,14 +218,14 @@ if barstate.islast
         box.delete(lb_5)
         lb_5 := na
 
-var table dash = table.new(dashPos == "oben rechts" ? position.top_right : dashPos == "unten rechts" ? position.bottom_right : dashPos == "oben links" ? position.top_left : position.bottom_left, 5, 9, bgcolor = dashBg, border_width = 0, frame_width = 1, frame_color = color.new(color.gray, 70))
+var table dash = table.new(dashPos == "oben rechts" ? position.top_right : dashPos == "unten rechts" ? position.bottom_right : dashPos == "oben links" ? position.top_left : position.bottom_left, 5, 10, bgcolor = dashBg, border_width = 0, frame_width = 1, frame_color = color.new(color.gray, 70))
 if barstate.islast and showDash
-    table.cell(dash, 0, 0, "SK 23.12. 17:09", text_color = color.gray, text_size = ts)
+    table.cell(dash, 0, 0, "SK 23.12. 18:09", text_color = color.gray, text_size = ts)
     table.cell(dash, 1, 0, "Zone", text_color = color.gray, text_size = ts)
     table.cell(dash, 2, 0, "TF", text_color = color.gray, text_size = ts)
     table.cell(dash, 3, 0, "SL", text_color = color.gray, text_size = ts)
     table.cell(dash, 4, 0, "Kurs", text_color = color.gray, text_size = ts)
-    table.clear(dash, 0, 1, 4, 8)
+    table.clear(dash, 0, 1, 4, 9)
     int r = 1
     if showLong and (zH4 or z15) and 2.8 <= maxH
         table.cell(dash, 0, r, "L", text_color = color.teal, text_size = ts, text_halign = text.align_left)
@@ -244,6 +247,13 @@ if barstate.islast and showDash
         table.cell(dash, 2, r, "H4/15m", text_color = color.gray, text_size = ts)
         table.cell(dash, 3, r, "", text_color = color.gray, text_size = ts)
         table.cell(dash, 4, r, false ? "" : f_stat(52511.08, 54410.00), text_color = false ? color.gray : color.white, text_size = ts, bgcolor = not false and f_in(52511.08, 54410.00) ? color.new(color.lime, 45) : na)
+        r += 1
+    if showDV
+        table.cell(dash, 0, r, "DV S", text_color = color.lime, text_size = ts, text_halign = text.align_left)
+        table.cell(dash, 1, r, "51'541–51'790", text_color = color.white, text_size = ts)
+        table.cell(dash, 2, r, "", text_color = color.gray, text_size = ts)
+        table.cell(dash, 3, r, "", text_color = color.gray, text_size = ts)
+        table.cell(dash, 4, r, false ? "" : f_stat(51540.89, 51790.44), text_color = false ? color.gray : color.white, text_size = ts, bgcolor = not false and f_in(51540.89, 51790.44) ? color.new(color.lime, 45) : na)
         r += 1
     if showLiqV
         table.cell(dash, 0, r, "Liq ↑", text_color = color.rgb(68, 190, 112), text_size = ts, text_halign = text.align_left)
