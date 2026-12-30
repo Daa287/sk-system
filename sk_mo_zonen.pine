@@ -1,8 +1,8 @@
 //@version=6
-// SK-System · Mo-Zonen (sk_mo 1.6.3) · Stand 30.12.2026 18:09 · Kurs 48'680
+// SK-System · Mo-Zonen (sk_mo 1.6.3) · Stand 30.12.2026 18:54 · Kurs 48'432
 // Feste Werte vom SK-Server - bei Aenderungen neu von der Webseite kopieren. Keine Anlageberatung.
 // Details zu jeder Zone: Maus auf die Beschriftung rechts neben dem Kasten.
-indicator("SK Mo-Zonen 30.12.2026 18:09", overlay = true, max_boxes_count = 100, max_lines_count = 100, max_labels_count = 100)
+indicator("SK Mo-Zonen 30.12.2026 18:54", overlay = true, max_boxes_count = 100, max_lines_count = 100, max_labels_count = 100)
 showLong  = input.bool(true, "Long-Zonen", group = "Anzeige")
 showShort = input.bool(true, "Short-Zonen (nur Beobachtung)", group = "Anzeige")
 showZiel  = input.bool(true, "Offene Ziele 161,8-200 %", group = "Anzeige")
@@ -151,7 +151,7 @@ if barstate.islastconfirmedhistory
         lb0 := f_tag(45921.33, color.teal, "LONG 45'237-46'606 · H4 · SL 44'261", "H4 Gesamtkorrektur: Z 42'507 A 46'493 B 43'818 C 50'705 · Zone 45'237-46'606 · SL 44'261")
         if showSL
             f_sl(44261.30, color.teal)
-    if showLong and (zH4 or z15) and 2.1 <= maxH
+    if showLong and (zH4 or z15) and 2.2 <= maxH
         bx1 := f_zone(46544.81, 47586.34, color.teal, 82)
         lb1 := f_tag(47065.58, color.teal, "LONG 46'545-47'586 · H4/15m · SL 45'803", "H4/15m BC-Level: Z 42'507 A 47'478 B 44'468 C 50'705 · Zone 46'545-47'586 · SL 45'803")
         if showSL
@@ -373,7 +373,7 @@ if barstate.islast
 
 var table dash = table.new(dashPos == "oben rechts" ? position.top_right : dashPos == "unten rechts" ? position.bottom_right : dashPos == "oben links" ? position.top_left : position.bottom_left, 5, 14, bgcolor = dashBg, border_width = 0, frame_width = 1, frame_color = color.new(color.gray, 70))
 if barstate.islast and showDash
-    table.cell(dash, 0, 0, "SK 30.12. 18:09", text_color = color.gray, text_size = ts)
+    table.cell(dash, 0, 0, "SK 30.12. 18:54", text_color = color.gray, text_size = ts)
     table.cell(dash, 1, 0, "Zone", text_color = color.gray, text_size = ts)
     table.cell(dash, 2, 0, "TF", text_color = color.gray, text_size = ts)
     table.cell(dash, 3, 0, "SL", text_color = color.gray, text_size = ts)
@@ -394,7 +394,7 @@ if barstate.islast and showDash
         table.cell(dash, 3, r, "47'111", text_color = color.gray, text_size = ts)
         table.cell(dash, 4, r, br2 ? "gebrochen" : f_stat(47655.11, 48418.65), text_color = br2 ? color.gray : color.white, text_size = ts, bgcolor = not br2 and f_in(47655.11, 48418.65) ? color.new(color.teal, 45) : na)
         r += 1
-    if showLong and (zH4 or z15) and 2.1 <= maxH
+    if showLong and (zH4 or z15) and 2.2 <= maxH
         table.cell(dash, 0, r, "L", text_color = color.teal, text_size = ts, text_halign = text.align_left)
         table.cell(dash, 1, r, "46'545–47'586", text_color = color.white, text_size = ts)
         table.cell(dash, 2, r, "H4/15m", text_color = color.gray, text_size = ts)
